@@ -85,11 +85,32 @@ void write_out_txt(Adress_of_city* your_adress)
 {
 	std::ifstream fin("in.txt");
 	int size_arr;
+	bool sorted = false;
+	Adress_of_city buffer;
+
 	if (fin.is_open())
 	{
 		std::ofstream fout("out.txt");
 		fin >> size_arr;
 		fout << size_arr << std::endl;
+		while (!sorted)
+		{
+			for (int i = 0; i < size_arr - 1; i++)
+			{
+				if(your_adress[i].get_name_city() < your_adress[i+1].get_name_city())
+				{
+					buffer = your_adress[i];
+					your_adress[i] = your_adress[i + 1];
+					your_adress[i + 1] = buffer;
+					sorted = false;
+				}
+				else
+				{
+					sorted = true;
+				}
+
+			}
+		}
 		for (int i = size_arr - 1; i >= 0; i--)
 		{
 			fout << your_adress[i].get_name_city() << ", ";
